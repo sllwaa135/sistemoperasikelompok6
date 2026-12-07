@@ -8,6 +8,20 @@
 Otomasi deployment arsitektur aplikasi web **3-Tier** berbasis Linux yang idempoten, terisolasi, dan menerapkan standar *security hardening*.
 
 ## 1. Arsitektur Sistem
+
+```mermaid
+flowchart TD
+    User([Client / Browser]) -->|HTTP Port 80| Nginx[Presentation Tier: Nginx Reverse Proxy]
+    Nginx -->|Proxy Pass 127.0.0.1:8000| Flask[Application Tier: Python Flask + Gunicorn]
+    Flask -->|Loopback 127.0.0.1:3306| MariaDB[(Data Tier: MariaDB Database)]
+
+    subgraph Automation & Security
+        Deploy[deploy.sh Zero-Touch] --> Systemd[systemd Sandboxing: user webapp]
+        Systemd --> Flask
+        UFW[UFW Firewall Hardening] --> Nginx
+        Health[tests/health_check.sh] -.->|Verifikasi Exit 0| Flask
+    end
+```
 * **Presentation Tier (Reverse Proxy):** Nginx (`Port 80`) meneruskan trafik eksternal ke aplikasi backend secara lokal.
 * **Application Tier (Backend Service):** Python Flask (`127.0.0.1:8000`) dikelola oleh `systemd` dengan user sistem non-root (`webapp`) dan sandboxing kernel.
 * **Data Tier (Database):** MariaDB diisolasi penuh hanya pada antarmuka loopback (`127.0.0.1:3306`).
