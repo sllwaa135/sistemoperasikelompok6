@@ -10,16 +10,19 @@ Otomasi deployment arsitektur aplikasi web **3-Tier** berbasis Linux yang idempo
 ## 1. Arsitektur Sistem
 
 ```mermaid
-flowchart TD
-    User([Client / Browser]) -->|HTTP Port 80| Nginx[Presentation Tier: Nginx Reverse Proxy]
-    Nginx -->|Proxy Pass 127.0.0.1:8000| Flask[Application Tier: Python Flask + Gunicorn]
-    Flask -->|Loopback 127.0.0.1:3306| MariaDB[(Data Tier: MariaDB Database)]
+flowchart LR
+    subgraph Alur_Aplikasi ["1. Arsitektur 3-Tier (Trafik Pengguna)"]
+        direction LR
+        A["Client / Browser"] -->|Port 80| B["Nginx<br/>(Reverse Proxy)"]
+        B -->|Port 8000| C["Python Flask<br/>(Backend App)"]
+        C -->|Port 3306| D[("MariaDB<br/>(Database)")]
+    end
 
-    subgraph Automation & Security
-        Deploy[deploy.sh Zero-Touch] --> Systemd[systemd Sandboxing: user webapp]
-        Systemd --> Flask
-        UFW[UFW Firewall Hardening] --> Nginx
-        Health[tests/health_check.sh] -.->|Verifikasi Exit 0| Flask
+    subgraph Alur_Deploy ["2. Alur Otomasi deploy.sh"]
+        direction LR
+        S1["1. Setup OS & UFW Firewall"] --> S2["2. Konfigurasi Database"]
+        S2 --> S3["3. Jalankan Service systemd"]
+        S3 --> S4["4. Health Check (Exit 0)"]
     end
 ```
 * **Presentation Tier (Reverse Proxy):** Nginx (`Port 80`) meneruskan trafik eksternal ke aplikasi backend secara lokal.
