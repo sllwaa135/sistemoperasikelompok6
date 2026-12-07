@@ -7,12 +7,17 @@ if [ -d /etc/mysql/mariadb.conf.d ]; then
     sudo cp configs/database.cnf /etc/mysql/mariadb.conf.d/99-isolated.cnf
 elif [ -d /etc/my.cnf.d ]; then
     sudo cp configs/database.cnf /etc/my.cnf.d/99-isolated.cnf
-fi
+fiendd 
 sudo systemctl enable --now mariadb
 sudo systemctl restart mariadb
-
+sudo systemctl enable --now mariadb
+sudo systemctl restart mariadb
 sudo mysql -e "CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\`;"
 sudo mysql -e "CREATE USER IF NOT EXISTS '${DB_USER}'@'127.0.0.1' IDENTIFIED BY '${DB_PASS}';"
+sudo mysql -e "GRANT ALL PRIVILEGES ON \`${DB_NAME}\`.* TO '${DB_USER}'@'127.0.0.1';"
+sudo mysql -e "FLUSH PRIVILEGES;"
+sudo mysql -e "GRANT ALL PRIVILEGES ON \`${DB_NAME}\`.* TO '${DB_USER}'@'127.0.0.1';"
+sudo mysql -e "FLUSH PRIVILEGES;"
 sudo mysql -e "GRANT ALL PRIVILEGES ON \`${DB_NAME}\`.* TO '${DB_USER}'@'127.0.0.1';"
 sudo mysql -e "FLUSH PRIVILEGES;"
 
@@ -25,6 +30,10 @@ sudo rm -f /etc/nginx/sites-enabled/default
 export APP_PORT DOMAIN_NAME
 envsubst '${APP_PORT} ${DOMAIN_NAME}' < configs/nginx.conf.template | sudo tee /etc/nginx/conf.d/webapp.conf > /dev/null
 sudo nginx -t
+sudo systemctl enable --now nginx
+sudo systemctl reload nginx
+sudo systemctl enable --now nginx
+sudo systemctl reload nginx
 sudo systemctl enable --now nginx
 sudo systemctl reload nginx
 
