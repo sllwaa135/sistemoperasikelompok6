@@ -1,0 +1,25 @@
+# Team-Based Project Sistem Operasi - Kelompok 6
+
+Otomasi deployment arsitektur aplikasi web **3-Tier** berbasis Linux yang idempoten, terisolasi, dan menerapkan standar *security hardening*.
+
+## 1. Arsitektur Sistem
+* **Presentation Tier (Reverse Proxy):** Nginx (`Port 80`) meneruskan trafik eksternal ke aplikasi backend secara lokal.
+* **Application Tier (Backend Service):** Python Flask (`127.0.0.1:8000`) dikelola oleh `systemd` dengan user sistem non-root (`webapp`) dan sandboxing kernel.
+* **Data Tier (Database):** MariaDB diisolasi penuh hanya pada antarmuka loopback (`127.0.0.1:3306`).
+
+## 2. Struktur Direktori
+* `deploy.sh` — Skrip orkestrasi utama (*zero-touch deployment*).
+* `env.example` — Template variabel lingkungan (*environment variables*).
+* `app/` — Kode sumber aplikasi Flask (`app.py`) dan dependensi Python (`requirements.txt`).
+* `configs/` — Template konfigurasi Nginx dan isolasi MariaDB.
+* `scripts/` — Modul instalasi terurut (`01_setup_users.sh` hingga `04_setup_service.sh`).
+* `systemd/` — Unit file `webapp.service` dengan direktif keamanan kernel.
+* `tests/` — Skrip verifikasi kesehatan layanan otomatis (`health_check.sh`).
+
+## 3. Cara Deployment (Fresh VM < 5 Menit)
+Jalankan perintah berikut pada VM Linux (Ubuntu/Debian/Kali/RHEL/Rocky):
+
+```bash
+git clone https://github.com/sllwaa135/sistemoperasikelompok6.git /tmp/tbp-deploy
+cd /tmp/tbp-deploy
+sudo bash deploy.sh
