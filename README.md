@@ -141,13 +141,7 @@ Seluruh parameter dinamis dibaca dari file `.env` (dengan template `env.example`
 
 ---
 
-## 8. Technical Design Decisions
 
-* **Strict Mode & Error Trapping (`set -Eeuo pipefail`):** Menggunakan `-E` (*errtrace*) agar handler kesalahan (`trap ... ERR`) tetap menangkap nomor baris dan perintah yang gagal meskipun terjadi di dalam fungsi modular, serta menangani interupsi `Ctrl+C` (`INT`/`TERM`) dengan kode keluar standar `130`.
-* **Idempotensi Berbasis Pengecekan State:** Skrip memeriksa keberadaan user/grup (`getent`/`id`), membuat direktori beserta izin kepemilikannya secara atomik (`install -d`), dan membandingkan file konfigurasi (`cmp -s`) sebelum me-*reload* layanan sehingga eksekusi `./deploy.sh` dua kali berturut-turut menghasilkan status yang identik tanpa error.
-* **Isolasi Jaringan & Hardening Loopback:** Port `3306` (MariaDB) dan `8000` (Python backend) dikunci hanya pada `127.0.0.1`, sementara firewall **UFW** dikonfigurasi dengan aturan *default deny incoming* dan hanya membuka akses `22/tcp` (SSH) serta `80/tcp` (HTTP).
-* **Systemd Sandboxing & Self-Healing:** Unit service dijalankan sebagai user non-root `webapp` (`/sbin/nologin`) dengan direktif keamanan kernel (`ProtectSystem=strict`, `ProtectHome=true`, `PrivateTmp=true`, `NoNewPrivileges=true`) serta pemulihan proses otomatis (`Restart=always`) apabila proses backend terhenti secara tiba-tiba.
-* **Substitusi Variabel Terbatas (`envsubst`):** Menggunakan daftar variabel eksplisit (`envsubst '${APP_PORT} ${DOMAIN_NAME}'`) agar variabel internal Nginx seperti `$host`, `$remote_addr`, dan `$proxy_add_x_forwarded_for` tetap utuh saat file konfigurasi dirender.
 
 ---
 
