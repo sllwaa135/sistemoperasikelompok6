@@ -1,6 +1,6 @@
 # Team-Based Project Sistem Operasi - Kelompok 6
 **Anggota Kelompok 6:**
-* Aisyah Alya Adina (211161526)
+* Aisyah Alya Adina (21116152610008)
 * Alzena Levia Herlambang (211161526)
 * Anisa Salwa Rahmawati (21116152610014)
 * Davinta Natasya Putri (211161526)
