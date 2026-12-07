@@ -1,4 +1,6 @@
-#!/usr/bin/env bash
+jbkewjbfjbdsjdjkggkavdyurfkcfbjbdjbebfuhsbhgrhbbsabdbdbvye
+
+shgd djhbdhbbesvdbrktrnvtiwjehfyrygegbx he  mznbd  cjbd kjbd  s kjbcjbdjkdbdbsbbsnc  b hbdjsishebbe hbb ckjbgeg #!/usr/bin/env bash
 set -euo pipefail
 IFS=$'\n\t'
 
@@ -7,7 +9,10 @@ error_handler() {
     exit 1
 }
 trap 'error_handler $LINENO "$BASH_COMMAND"' ERR
-trap 'echo "[INFO] Skrip dibatalkan oleh pengguna."; exit 130' INT TERM
+trap 'echo "[INFO] Skrip dibatalkan oleh pengguna."; exit 130' INT TERMhbdbd
+svgdfnsyyrkbdvhkw wubbmxn dufnzbbfnkwgf jcbcb  skjsewdtfilznnchbx  vkfigftzdatadbcbcd nkehudggwbwytisnjjdbbvbsbd  dhbb
+xvuijrgwiueergureyerbbbaynsgifnrgfrgwjrhgjfhbd
+bduffkketwknbfkhsuydnrkfb
 
 if [ ! -f .env ]; then
     cp env.example .env
