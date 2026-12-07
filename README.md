@@ -86,19 +86,7 @@ flowchart TD
 
 ---
 
-## 5. Required Dependencies
 
-* **Sistem Operasi:** Kali Linux (berbasis Debian) dengan manajer paket `apt`.
-* **Hak Akses:** Pengguna `root` atau akun dengan `sudo`.
-* **Paket Sistem (diinstal otomatis oleh skrip):**
-  * `nginx` — Web server dan *reverse proxy*.
-  * `mariadb-server` — Sistem manajemen basis data relasional.
-  * `python3` — Runtime untuk layanan aplikasi backend.
-  * `gettext-base` — Menyediakan utilitas `envsubst` untuk merender konfigurasi Nginx.
-  * `ufw` — *Uncomplicated Firewall* untuk pembatasan port jaringan.
-  * `curl` — Pengujian respons endpoint HTTP saat *health check*.
-
----
 
 ## 6. Installation and Quick Start
 
