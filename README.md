@@ -1,29 +1,38 @@
 # Team-Based Project Sistem Operasi - Kelompok 6
 **Anggota Kelompok 6:**
-* Aisyah Alya Adina (21116152610008)
-* Alzena Levia Herlambang (21116152610012)
-* Anisa Salwa Rahmawati (21116152610014)
-* Davinta Natasya Putri (21116152610025)
+* Aisyah Alya Adina (211161526)
+* Alzena Levia Herlambang (211161526)
+* Anisa Salwa Rahmawati (2111615261)
+* Davinta Natasya Putri (211161526)
   
 Otomasi deployment arsitektur aplikasi web **3-Tier** berbasis Linux yang idempoten, terisolasi, dan menerapkan standar *security hardening*.
 
 ## 1. Arsitektur Sistem
 
+**Alur Trafik Aplikasi (Arsitektur 3-Tier):**
 ```mermaid
 flowchart LR
-    subgraph Alur_Aplikasi ["1. Arsitektur 3-Tier (Trafik Pengguna)"]
-        direction LR
-        A["Client / Browser"] -->|Port 80| B["Nginx<br/>(Reverse Proxy)"]
-        B -->|Port 8000| C["Python Flask<br/>(Backend App)"]
-        C -->|Port 3306| D[("MariaDB<br/>(Database)")]
-    end
+    A(["🌐 Client / Browser"]) -->|HTTP :80| B["🛡️ Nginx<br/>Reverse Proxy"]
+    B -->|Proxy :8000| C["⚙️ Python Flask<br/>Backend App"]
+    C -->|Loopback :3306| D[("🗄️ MariaDB<br/>Database")]
 
-    subgraph Alur_Deploy ["2. Alur Otomasi deploy.sh"]
-        direction LR
-        S1["1. Setup OS & UFW Firewall"] --> S2["2. Konfigurasi Database"]
-        S2 --> S3["3. Jalankan Service systemd"]
-        S3 --> S4["4. Health Check (Exit 0)"]
-    end
+    style A fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#fff
+    style B fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#fff
+    style C fill:#1e3a8a,stroke:#60a5fa,stroke-width:2px,color:#fff
+    style D fill:#581c87,stroke:#c084fc,stroke-width:2px,color:#fff
+```
+
+**Alur Otomasi Deployment (`deploy.sh`):**
+```mermaid
+flowchart LR
+    S1(["1. Setup OS & UFW"]) --> S2["2. Setup Database"]
+    S2 --> S3["3. Service systemd"]
+    S3 --> S4(["✅ 4. Health Check (Exit 0)"])
+
+    style S1 fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#fff
+    style S2 fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#fff
+    style S3 fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#fff
+    style S4 fill:#065f46,stroke:#34d399,stroke-width:2px,color:#fff
 ```
 * **Presentation Tier (Reverse Proxy):** Nginx (`Port 80`) meneruskan trafik eksternal ke aplikasi backend secara lokal.
 * **Application Tier (Backend Service):** Python Flask (`127.0.0.1:8000`) dikelola oleh `systemd` dengan user sistem non-root (`webapp`) dan sandboxing kernel.
