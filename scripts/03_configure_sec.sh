@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
-
+set -euo pipefail2j 2jk2nkj2nj2nlnnjknjcdnjjkrnfejj r jrnj
 echo "[INFO] Menerapkan security hardening & isolasi jaringan..."
 
 for svc in telnet.socket rsh.socket rexec.socket tftp.socket avahi-daemon; do
