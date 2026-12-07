@@ -3,7 +3,7 @@
 * Aisyah Alya Adina (21116152610008)
 * Alzena Levia Herlambang (21116152610012)
 * Anisa Salwa Rahmawati (21116152610014)
-* Davinta Natasya Putri (211161525)
+* Davinta Natasya Putri (21116152610025)
   
 Otomasi deployment arsitektur aplikasi web **3-Tier** berbasis Linux yang idempoten, terisolasi, dan menerapkan standar *security hardening*.
 
