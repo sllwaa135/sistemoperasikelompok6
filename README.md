@@ -9,8 +9,8 @@ Implementasi otomatisasi infrastruktur *web server* berbasis arsitektur **3-Tier
 | No | Nama Lengkap | NIM | Akun GitHub | Peran & Tanggung Jawab |
 | :--- | :--- | :--- | :--- | :--- |
 | 1 | **Anisa Salwa Rahmawati** | `21116152610014` | [@sllwaa135](https://github.com/sllwaa135) | **Integrator & Master Installer** (`deploy.sh`, manajemen branch `main`, integrasi & uji idempotensi) |
-| 2 | **Davinta Natasya** | `21116152610025` | [@davintanatasya](https://github.com/davintanatasya) | **Provisioning & Dependencies** (`scripts/`, `env.example`, `configs/`) |
-| 3 | **Leviia Zena** | `21116152610012` | [@leviiazena20-A](https://github.com/leviiazena20-A) | **Systemd & Nginx Gateway** (`systemd/`, `configs/`, `app/`, `scripts/`) |
+| 2 | **Davinta Natasya Putri** | `21116152610025` | [@davintanatasya](https://github.com/davintanatasya) | **Provisioning & Dependencies** (`scripts/`, `env.example`, `configs/`) |
+| 3 | **Alzena Levia Herlambang** | `21116152610012` | [@leviiazena20-A](https://github.com/leviiazena20-A) | **Systemd & Nginx Gateway** (`systemd/`, `configs/`, `app/`, `scripts/`) |
 | 4 | **Aisyah Alya Adina** | `21116152610008` | [@aisyahalyaadina-code](https://github.com/aisyahalyaadina-code) | **Security, Docs & QA Git** (`scripts/`, `tests/`, `README.md`, `.gitignore`) |
 
 ---
