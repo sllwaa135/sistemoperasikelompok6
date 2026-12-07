@@ -2,19 +2,19 @@
 **Anggota Kelompok 6:**
 * Aisyah Alya Adina (211161526)
 * Alzena Levia Herlambang (211161526)
-* Anisa Salwa Rahmawati (2111615261)
+* Anisa Salwa Rahmawati (21116152610014)
 * Davinta Natasya Putri (211161526)
   
 Otomasi deployment arsitektur aplikasi web **3-Tier** berbasis Linux yang idempoten, terisolasi, dan menerapkan standar *security hardening*.
 
 ## 1. Arsitektur Sistem
 
-**Alur Trafik Aplikasi (Arsitektur 3-Tier):**
+**1. Alur Trafik Aplikasi (Arsitektur 3-Tier):**
 ```mermaid
-flowchart LR
-    A(["🌐 Client / Browser"]) -->|HTTP :80| B["🛡️ Nginx<br/>Reverse Proxy"]
-    B -->|Proxy :8000| C["⚙️ Python Flask<br/>Backend App"]
-    C -->|Loopback :3306| D[("🗄️ MariaDB<br/>Database")]
+flowchart TD
+    A(["🌐 Client / Browser"]) -->|HTTP Port 80| B["🛡️ Nginx (Reverse Proxy)"]
+    B -->|Proxy Pass 127.0.0.1:8000| C["⚙️ Python Flask (Backend App)"]
+    C -->|Loopback 127.0.0.1:3306| D[("🗄️ MariaDB (Database)")]
 
     style A fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#fff
     style B fill:#064e3b,stroke:#10b981,stroke-width:2px,color:#fff
@@ -22,12 +22,12 @@ flowchart LR
     style D fill:#581c87,stroke:#c084fc,stroke-width:2px,color:#fff
 ```
 
-**Alur Otomasi Deployment (`deploy.sh`):**
+**2. Alur Otomasi Deployment (`deploy.sh`):**
 ```mermaid
-flowchart LR
-    S1(["1. Setup OS & UFW"]) --> S2["2. Setup Database"]
-    S2 --> S3["3. Service systemd"]
-    S3 --> S4(["✅ 4. Health Check (Exit 0)"])
+flowchart TD
+    S1(["1. Setup OS & UFW Firewall"]) --> S2["2. Konfigurasi Database MariaDB"]
+    S2 --> S3["3. Jalankan Service systemd (user webapp)"]
+    S3 --> S4(["✅ 4. Verifikasi Health Check (Exit 0)"])
 
     style S1 fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#fff
     style S2 fill:#312e81,stroke:#818cf8,stroke-width:2px,color:#fff
