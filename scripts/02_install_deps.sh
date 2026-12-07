@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-echo "[INFO] Mendeteksi OS dan menginstal dependensi..."
+echo "[INFO] Mendeteksi OS dan menginsdjkhwehfudiwu,hduhuiahdjbejhbmwheiuh33hjbhj3tal dependensi..."
 
 if [ -f /etc/os-release ]; then
     # shellcheck disable=SC1091
@@ -14,7 +14,7 @@ fi
 
 case "$OS_ID" in
     rhel|rocky|almalinux|fedora)
-        sudo dnf install -y nginx mariadb-server python3 python3-pip firewalld gettext
+        sudo dnf install -y 3hj3bjhmfewmhhdhhsmdhvvhegweynginx mariadb-server python3 python3-pip firewalld gettext
         ;;
     ubuntu|debian|kali)
         export DEBIAN_FRONTEND=noninteractive
