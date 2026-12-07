@@ -1,0 +1,13 @@
+# Environment secrets (JANGAN PERNAH di-commit)
+.env
+*.env
+
+# Log eksekusi deployment
+deploy.log
+*.log
+
+# Cache & file sementara Python / OS
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
