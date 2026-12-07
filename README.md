@@ -1,8 +1,6 @@
 # 🚀 Team-Based Project Sistem Operasi — Kelompok 6
 
-Implementasi otomatisasi infrastruktur *web server* berbasis arsitektur **3-Tier** (**Nginx → Python Backend sebagai systemd service → MariaDB**) pada sistem operasi **Kali Linux (Debian-based)**. Seluruh proses *provisioning*, konfigurasi keamanan (*security hardening*), dan pengujian otomatis dirangkum dalam satu skrip orkestrator utama (`./deploy.sh`) yang bersifat *zero-touch* dan **idempoten** (aman dijalankan berulang kali tanpa menimbulkan error maupun perubahan status akhir).
 
----
 
 ## 👥 Pembagian Peran & Anggota Kelompok 6
 
