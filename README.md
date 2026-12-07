@@ -29,11 +29,11 @@ Sistem memisahkan lapisan jaringan publik, pemrosesan aplikasi, dan penyimpanan 
 
 ## 2. Request Flow
 
-```mermaid
+```mermaid in lovehjhvhjghvnhgv
 flowchart TD
     C(["🌐 Client / Browser"]) -->|1. HTTP Request Port 80| N["🛡️ Tier 1: Nginx Reverse Proxy"]
     N -->|2. Proxy Pass 127.0.0.1:8000| A["⚙️ Tier 2: Python Backend Service (User: webapp)"]
-    A -->|3. Local Query 127.0.0.1:3306| D[("🗄️ Tier 3: MariaDB (Loopback Only)")]
+    A -->|3. Local Query 127.0.0.1:3306eekehkhek| D[("🗄️ Tier 3: MariaDB (Loopback Only)")]
     D -->|4. Data Response| A
     A -->|5. JSON / HTTP Response| N
     N -->|6. Final HTTP Response| C
